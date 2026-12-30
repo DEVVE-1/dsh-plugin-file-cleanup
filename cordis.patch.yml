@@ -1,7 +1,7 @@
-# file-cleanup 的 bundle 补丁层。
+# personal-appearance 的 bundle 补丁层。
 #
-# 只插入一行：Host 半边挂 /file-cleanup 接口，浏览器半边（package.json 的
-# dsh.client）由模块系统据此自动组装进 web 插件表。
+# Host 半边是空壳，只插入一行让插件列表里能看到它；浏览器半边
+# （package.json 的 dsh.client）由模块系统自动组装进 web 插件表。
 - insert:
-    - id: file-cleanup
-      name: 'file-cleanup'
+    - id: personal-appearance
+      name: 'personal-appearance'
