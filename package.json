@@ -1,32 +1,12 @@
 {
-  "name": "personal-appearance",
-  "version": "1.8.0",
+  "name": "file-cleanup",
+  "version": "1.4.2",
+  "private": true,
   "license": "MIT",
-  "description": "标题栏「个性化外观」入口：次级菜单里切换主题（Codex / Claude Code，含思考中的鲸尾图标）、圆角风格、毛玻璃与动效，即时生效。",
+  "description": "左上角「文件清理」按钮：选「所有工作区」或「DSH_HOME」，二次确认后只删白名单内的垃圾文件，绝不越过所选范围。",
+  "icon": "./icon.svg",
   "type": "module",
   "main": "lib/index.js",
-  "engines": {
-    "dsh": "^0.4.0-rc.1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/DEVVE-1/dsh-plugin-personal-appearance.git"
-  },
-  "homepage": "https://github.com/DEVVE-1/dsh-plugin-personal-appearance#readme",
-  "bugs": {
-    "url": "https://github.com/DEVVE-1/dsh-plugin-personal-appearance/issues"
-  },
-  "keywords": [
-    "dsh",
-    "dsh-plugin",
-    "deepseek-harness",
-    "cordis",
-    "theme",
-    "skin",
-    "appearance",
-    "codex",
-    "claude-code"
-  ],
   "exports": {
     ".": {
       "default": "./lib/index.js"
@@ -36,17 +16,19 @@
     },
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json",
-    "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
   "files": [
     "lib/index.js",
+    "lib/core.js",
     "lib/client.js",
     "cordis.patch.yml",
-    "locale/*.json",
     "icon.svg",
     "README.md"
   ],
+  "scripts": {
+    "test": "node test/cleanup.test.mjs"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -58,5 +40,8 @@
         "@deepseek-ai/dsh-client-ui-layout"
       ]
     }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.5"
   }
 }

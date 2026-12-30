@@ -49,10 +49,15 @@ function parseArgs(argv) {
 const options = parseArgs(process.argv.slice(2));
 
 // ── 定位 DSH home / profile ─────────────────────────────────────────────────
-const dshHome =
-	typeof process.env.DSH_HOME === 'string' && process.env.DSH_HOME.trim().length > 0
-		? resolve(process.env.DSH_HOME)
-		: join(homedir(), '.dsh');
+// 与 core.js 的 dshHomePath() 保持一致：先展开开头的 ~ 再 resolve。脚本保持
+// 独立、不 import core.js，所以这段三行逻辑在这里复制一份。
+function expandHome(value) {
+	if (value === '~') return homedir();
+	if (value.startsWith('~/') || value.startsWith('~\\')) return join(homedir(), value.slice(2));
+	return value;
+}
+const rawDshHome = typeof process.env.DSH_HOME === 'string' ? process.env.DSH_HOME.trim() : '';
+const dshHome = rawDshHome.length > 0 ? resolve(expandHome(rawDshHome)) : join(homedir(), '.dsh');
 const profileDir = join(dshHome, 'profiles', options.profile);
 if (!existsSync(profileDir)) fail(`找不到 profile 目录：${profileDir}`);
 
